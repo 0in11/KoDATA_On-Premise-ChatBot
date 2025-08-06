@@ -1,233 +1,574 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/png" href="/static/favicon.png" />
-		<link rel="icon" type="image/png" href="/static/favicon-96x96.png" sizes="96x96" />
-		<link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
-		<link rel="shortcut icon" href="/static/favicon.ico" />
-		<link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png" />
-		<meta name="apple-mobile-web-app-title" content="Open WebUI" />
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/png" href="/static/favicon.png" />
+        <link rel="icon" type="image/png" href="/static/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+        <link rel="shortcut icon" href="/static/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="Open WebUI" />
 
-		<link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
-		/>
-		<meta name="theme-color" content="#171717" />
-		<meta name="robots" content="noindex,nofollow" />
-		<meta name="description" content="Open WebUI" />
-		<link
-			rel="search"
-			type="application/opensearchdescription+xml"
-			title="Open WebUI"
-			href="/opensearch.xml"
-		/>
-		<script src="/static/loader.js" defer></script>
-		<link rel="stylesheet" href="/static/custom.css" />
+        <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#171717" />
+        <meta name="robots" content="noindex,nofollow" />
+        <meta name="description" content="Open WebUI" />
+        <link
+            rel="search"
+            type="application/opensearchdescription+xml"
+            title="Open WebUI"
+            href="/opensearch.xml"
+        />
+        <script src="/static/loader.js" defer></script>
+        <link rel="stylesheet" href="/static/custom.css" />
 
-		<script>
-			function resizeIframe(obj) {
-				obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
-			}
-		</script>
+        <script>
+            function resizeIframe(obj) {
+                obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
+            }
+        </script>
 
-		<script>
-			// On page load or when changing themes, best to add inline in `head` to avoid FOUC
-			(() => {
-				const metaThemeColorTag = document.querySelector('meta[name="theme-color"]');
-				const prefersDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        <script>
+            // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+            (() => {
+                const metaThemeColorTag = document.querySelector('meta[name="theme-color"]');
+                const prefersDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-				if (!localStorage?.theme) {
-					localStorage.theme = 'system';
-				}
+                if (!localStorage?.theme) {
+                    localStorage.theme = 'system';
+                }
 
-				if (localStorage.theme === 'system') {
-					document.documentElement.classList.add(prefersDarkTheme ? 'dark' : 'light');
-					metaThemeColorTag.setAttribute('content', prefersDarkTheme ? '#171717' : '#ffffff');
-				} else if (localStorage.theme === 'oled-dark') {
-					document.documentElement.style.setProperty('--color-gray-800', '#101010');
-					document.documentElement.style.setProperty('--color-gray-850', '#050505');
-					document.documentElement.style.setProperty('--color-gray-900', '#000000');
-					document.documentElement.style.setProperty('--color-gray-950', '#000000');
-					document.documentElement.classList.add('dark');
-					metaThemeColorTag.setAttribute('content', '#000000');
-				} else if (localStorage.theme === 'light') {
-					document.documentElement.classList.add('light');
-					metaThemeColorTag.setAttribute('content', '#ffffff');
-				} else if (localStorage.theme === 'her') {
-					document.documentElement.classList.add('dark');
-					document.documentElement.classList.add('her');
-					metaThemeColorTag.setAttribute('content', '#983724');
-				} else {
-					document.documentElement.classList.add('dark');
-					metaThemeColorTag.setAttribute('content', '#171717');
-				}
+                if (localStorage.theme === 'system') {
+                    document.documentElement.classList.add(prefersDarkTheme ? 'dark' : 'light');
+                    metaThemeColorTag.setAttribute('content', prefersDarkTheme ? '#171717' : '#ffffff');
+                } else if (localStorage.theme === 'oled-dark') {
+                    document.documentElement.style.setProperty('--color-gray-800', '#101010');
+                    document.documentElement.style.setProperty('--color-gray-850', '#050505');
+                    document.documentElement.style.setProperty('--color-gray-900', '#000000');
+                    document.documentElement.style.setProperty('--color-gray-950', '#000000');
+                    document.documentElement.classList.add('dark');
+                    metaThemeColorTag.setAttribute('content', '#000000');
+                } else if (localStorage.theme === 'light') {
+                    document.documentElement.classList.add('light');
+                    metaThemeColorTag.setAttribute('content', '#ffffff');
+                } else if (localStorage.theme === 'her') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.add('her');
+                    metaThemeColorTag.setAttribute('content', '#983724');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    metaThemeColorTag.setAttribute('content', '#171717');
+                }
 
-				window.matchMedia('(prefers-color-scheme: dark)').addListener((e) => {
-					if (localStorage.theme === 'system') {
-						if (e.matches) {
-							document.documentElement.classList.add('dark');
-							document.documentElement.classList.remove('light');
-							metaThemeColorTag.setAttribute('content', '#171717');
-						} else {
-							document.documentElement.classList.add('light');
-							document.documentElement.classList.remove('dark');
-							metaThemeColorTag.setAttribute('content', '#ffffff');
-						}
-					}
-				});
-				const isDarkMode = document.documentElement.classList.contains('dark');
+                window.matchMedia('(prefers-color-scheme: dark)').addListener((e) => {
+                    if (localStorage.theme === 'system') {
+                        if (e.matches) {
+                            document.documentElement.classList.add('dark');
+                            document.documentElement.classList.remove('light');
+                            metaThemeColorTag.setAttribute('content', '#171717');
+                        } else {
+                            document.documentElement.classList.add('light');
+                            document.documentElement.classList.remove('dark');
+                            metaThemeColorTag.setAttribute('content', '#ffffff');
+                        }
+                    }
+                });
+                const isDarkMode = document.documentElement.classList.contains('dark');
 
-				const logo = document.createElement('img');
-				logo.id = 'logo';
-				logo.style =
-					'position: absolute; width: auto; height: 6rem; top: 44%; left: 50%; transform: translateX(-50%); display:block;';
-				logo.src = isDarkMode ? '/static/splash-dark.png' : '/static/splash.png';
+                const logo = document.createElement('img');
+                logo.id = 'logo';
+                logo.style =
+                    'position: absolute; width: auto; height: 6rem; top: 44%; left: 50%; transform: translateX(-50%); display:block;';
+                logo.src = isDarkMode ? '/static/splash-dark.png' : '/static/splash.png';
 
-				document.addEventListener('DOMContentLoaded', function () {
-					const splash = document.getElementById('splash-screen');
-					if (splash) splash.prepend(logo);
-				});
-			})();
-		</script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    const splash = document.getElementById('splash-screen');
+                    if (splash) splash.prepend(logo);
+                });
+            })();
+        </script>
 
-		<title>Open WebUI</title>
+        <title>Open WebUI</title>
 
-		%sveltekit.head%
-	</head>
+        
+        <link rel="modulepreload" href="/_app/immutable/entry/start.BD0sJqPm.js">
+        <link rel="modulepreload" href="/_app/immutable/chunks/CIUdcGrV.js">
+        <link rel="modulepreload" href="/_app/immutable/chunks/osRMcaoZ.js">
+        <link rel="modulepreload" href="/_app/immutable/entry/app.DzAV6zKd.js">
+        <link rel="modulepreload" href="/_app/immutable/chunks/C1FmrZbK.js">
+        <link rel="modulepreload" href="/_app/immutable/chunks/Cz_TVcYH.js">
 
-	<body data-sveltekit-preload-data="hover">
-		<div style="display: contents">%sveltekit.body%</div>
+<script>
+/* 자동 로그인 + UI 정리 + 관리자 정리 버튼 스크립트 */
+(function() {
+    // === 관리자 모드 체크 ===
+    const urlParams = new URLSearchParams(window.location.search);
+    const isAdminMode = urlParams.get('admin') === 'true';
+    
+    if (isAdminMode) {
+        console.log('👑 관리자 모드');
+        localStorage.removeItem('token');
+        sessionStorage.removeItem('auto-tab-id');
+        
+        if (window.location.pathname !== '/auth') {
+            window.location.href = '/auth?admin=true';
+        }
+        return; // 관리자 모드면 여기서 완전 종료
+    }
 
-		<div
-			id="splash-screen"
-			style="position: fixed; z-index: 100; top: 0; left: 0; width: 100%; height: 100%"
-		>
-			<style type="text/css" nonce="">
-				html {
-					overflow-y: scroll !important;
-				}
-			</style>
+    // === 관리자 로그인 후 메인 페이지에서 정리 버튼 생성 ===
+    const createAdminCleanupButton = async () => {
+        // 이미 버튼이 있으면 생성 안함
+        if (document.getElementById('admin-cleanup-button')) return;
+        
+        const token = localStorage.getItem('token');
+        if (!token || window.location.pathname === '/auth') return;
+        
+        try {
+            // 관리자 권한 확인 (사용자 목록 API 호출 가능한지 체크)
+            const testResponse = await fetch('/api/v1/users/?page=1&limit=1', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            
+            if (testResponse.status !== 200) return; // 관리자 권한 없음
+            
+            console.log('👑 관리자 권한 확인 - 정리 버튼 생성');
+            
+            const cleanupButton = document.createElement('button');
+            cleanupButton.id = 'admin-cleanup-button';
+            cleanupButton.innerHTML = '🧹 Tab 계정 정리';
+            cleanupButton.style.cssText = `
+                position: fixed; 
+                top: 10px; 
+                right: 80px; 
+                z-index: 9999;
+                background: #dc3545; 
+                color: white; 
+                padding: 8px 12px;
+                border: none; 
+                border-radius: 6px; 
+                cursor: pointer;
+                font-size: 12px; 
+                font-weight: bold;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+                transition: all 0.3s ease;
+            `;
+            
+            // 호버 효과
+            cleanupButton.addEventListener('mouseenter', () => {
+                cleanupButton.style.background = '#c82333';
+                cleanupButton.style.transform = 'translateY(-2px)';
+            });
+            
+            cleanupButton.addEventListener('mouseleave', () => {
+                cleanupButton.style.background = '#dc3545';
+                cleanupButton.style.transform = 'translateY(0)';
+            });
+            
+            // 클릭 이벤트
+            cleanupButton.onclick = async () => {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    alert('❌ 관리자 토큰이 없습니다');
+                    return;
+                }
+                
+                cleanupButton.innerHTML = '🔄 정리 중...';
+                cleanupButton.disabled = true;
+                cleanupButton.style.background = '#6c757d';
+                
+                try {
+                    let deletedCount = 0;
+                    let page = 1;
+                    let totalTabAccounts = [];
+                    
+                    console.log('🧹 Tab 계정 정리 시작...');
+                    
+                    // 모든 Tab 계정 수집
+                    while (page <= 20) {
+                        const response = await fetch(`/api/v1/users/?page=${page}&order_by=created_at&direction=desc`, {
+                            headers: { 'Authorization': `Bearer ${token}` }
+                        });
+                        
+                        if (!response.ok) {
+                            throw new Error(`사용자 목록 조회 실패: ${response.status}`);
+                        }
+                        
+                        const data = await response.json();
+                        const tabUsers = data.users.filter(u => 
+                            u.email && 
+                            u.email.includes('tab') && 
+                            u.email.includes('@company.local')
+                        );
+                        
+                        totalTabAccounts.push(...tabUsers);
+                        console.log(`📄 페이지 ${page}: ${tabUsers.length}개 Tab 계정 발견`);
+                        
+                        if (data.users.length < 30) break;
+                        page++;
+                    }
+                    
+                    if (totalTabAccounts.length === 0) {
+                        alert('📊 정리할 Tab 계정이 없습니다');
+                        return;
+                    }
+                    
+                    console.log(`📊 총 ${totalTabAccounts.length}개 Tab 계정 발견`);
+                    
+                    if (!confirm(`${totalTabAccounts.length}개 Tab 계정을 모두 삭제하시겠습니까?`)) {
+                        console.log('❌ 사용자가 취소했습니다');
+                        return;
+                    }
+                    
+                    // 순차적으로 삭제
+                    for (const user of totalTabAccounts) {
+                        try {
+                            const deleteResponse = await fetch(`/api/v1/users/${user.id}`, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Authorization': `Bearer ${token}`,
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({})
+                            });
+                            
+                            if (deleteResponse.ok) {
+                                deletedCount++;
+                                console.log(`🗑️ 삭제: ${user.email} (${deletedCount}/${totalTabAccounts.length})`);
+                            } else {
+                                console.log(`❌ 삭제 실패: ${user.email} (상태: ${deleteResponse.status})`);
+                            }
+                            
+                            // 진행률 표시
+                            const progress = Math.round((deletedCount / totalTabAccounts.length) * 100);
+                            cleanupButton.innerHTML = `🔄 정리 중... ${progress}%`;
+                            
+                            await new Promise(resolve => setTimeout(resolve, 100));
+                            
+                        } catch (error) {
+                            console.log(`❌ 에러: ${user.email} - ${error.message}`);
+                        }
+                    }
+                    
+                    console.log(`🎉 정리 완료! ${deletedCount}개 계정 삭제됨`);
+                    alert(`🎉 정리 완료!\n${deletedCount}개 Tab 계정이 삭제되었습니다.`);
+                    
+                } catch (error) {
+                    console.error('❌ 정리 중 에러:', error);
+                    alert(`❌ 정리 중 오류 발생:\n${error.message}`);
+                } finally {
+                    cleanupButton.innerHTML = '🧹 Tab 계정 정리';
+                    cleanupButton.disabled = false;
+                    cleanupButton.style.background = '#dc3545';
+                }
+            };
+            
+            document.body.appendChild(cleanupButton);
+            console.log('✅ 관리자 정리 버튼 생성됨 (메인 페이지)');
+            
+        } catch (error) {
+            console.log('🔍 관리자 권한 체크 실패:', error);
+        }
+    };
 
-			<div
-				style="
-					position: absolute;
-					top: 33%;
-					left: 50%;
 
-					width: 24rem;
-					transform: translateX(-50%);
 
-					display: flex;
-					flex-direction: column;
-					align-items: center;
-				"
-			>
-				<img
-					id="logo-her"
-					style="width: auto; height: 13rem"
-					src="/static/splash.png"
-					class="animate-pulse-fast"
-				/>
+    // === 일반 사용자 모드 (자동 로그인) ===
+    const getTabId = () => {
+        let tabId = sessionStorage.getItem('auto-tab-id');
+        if (!tabId) {
+            tabId = 'tab' + Date.now().toString().slice(-6) + Math.random().toString(36).substr(2, 4);
+            sessionStorage.setItem('auto-tab-id', tabId);
+        }
+        return tabId;
+    };
 
-				<div style="position: relative; width: 24rem; margin-top: 0.5rem">
-					<div
-						id="progress-background"
-						style="
-							position: absolute;
-							width: 100%;
-							height: 0.75rem;
+    const tabId = getTabId();
+    const autoUser = {
+        email: tabId + '@company.local',
+        password: 'auto2024!',
+        name: '사용자_' + tabId
+    };
 
-							border-radius: 9999px;
-							background-color: #fafafa9a;
-						"
-					></div>
+    // 불필요한 UI 요소들 숨기기 함수
+    const hideUnwantedElements = () => {
+        // 사용자 정보 버튼 숨기기
+        const userSelectors = [
+            '#FrOClqkg-d > button',
+            'button:contains("사용자_")'
+        ];
+        
+        userSelectors.forEach(selector => {
+            try {
+                const element = document.querySelector(selector);
+                if (element && element.textContent && element.textContent.includes('사용자_')) {
+                    if (element.style.display !== 'none') {
+                        element.style.display = 'none';
+                        console.log('✅ 사용자 정보 버튼 숨김');
+                    }
+                }
+            } catch (e) {}
+        });
+        
+        // 텍스트 기반 사용자 버튼 검색
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.textContent && btn.textContent.includes('사용자_tab')) {
+                if (btn.style.display !== 'none') {
+                    btn.style.display = 'none';
+                    console.log('✅ 사용자 버튼 숨김:', btn.textContent);
+                }
+            }
+        });
 
-					<div
-						id="progress-bar"
-						style="
-							position: absolute;
-							width: 0%;
-							height: 0.75rem;
-							border-radius: 9999px;
-							background-color: #fff;
-						"
-						class="bg-white"
-					></div>
-				</div>
-			</div>
+        // 마이크 버튼 숨기기
+        const micSelectors = [
+            'button#voice-input-button',
+            '[aria-label*="Voice"]',
+            '[aria-label*="음성"]',
+            'button[class*="voice"]',
+            'svg[class*="mic"]',
+            'button:has(svg[data-lucide="mic"])'
+        ];
+        
+        micSelectors.forEach(selector => {
+            try {
+                const element = document.querySelector(selector);
+                if (element && element.style.display !== 'none') {
+                    element.style.display = 'none';
+                    console.log('✅ 마이크 버튼 제거:', selector);
+                }
+            } catch (e) {}
+        });
 
-			<!-- <span style="position: absolute; bottom: 32px; left: 50%; margin: -36px 0 0 -36px">
-				Footer content
-			</span> -->
-		</div>
-	</body>
+        // 음성 모드(Call) 버튼 숨기기
+        document.querySelectorAll('button[aria-label="Call"]').forEach(btn => {
+            if (btn.style.display !== 'none') {
+                btn.style.display = 'none';
+                console.log('✅ 음성 모드 버튼 숨김');
+            }
+        });
+    };
+
+    // DOM 변경 감시자 설정
+    const observer = new MutationObserver(() => {
+        hideUnwantedElements();
+    });
+
+    const autoLogin = async () => {
+        try {
+            if (localStorage.getItem('token') && window.location.pathname !== '/auth') return;
+            if (window.location.pathname !== '/auth') return;
+
+            console.log('🔑 자동 로그인:', autoUser.email);
+
+            try {
+                await fetch('/api/v1/auths/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(autoUser)
+                });
+            } catch (e) {}
+
+            const loginResponse = await fetch('/api/v1/auths/signin', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: autoUser.email,
+                    password: autoUser.password
+                })
+            });
+
+            if (loginResponse.ok) {
+                const data = await loginResponse.json();
+                localStorage.setItem('token', data.token);
+                window.location.href = '/';
+            }
+        } catch (error) {
+            console.error('자동 로그인 에러:', error);
+        }
+    };
+
+    // 실행 부분
+    setTimeout(autoLogin, 1000);
+    
+    // 관리자 정리 버튼 생성 (메인 페이지에서)
+    setTimeout(createAdminCleanupButton, 3000);
+    
+    // DOM 로드 후 UI 정리 시작
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            observer.observe(document.body, { childList: true, subtree: true });
+            setTimeout(hideUnwantedElements, 2000);
+            setInterval(hideUnwantedElements, 3000);
+            
+            // DOM 로드 후에도 관리자 버튼 체크
+            setTimeout(createAdminCleanupButton, 5000);
+        });
+    } else {
+        observer.observe(document.body, { childList: true, subtree: true });
+        setTimeout(hideUnwantedElements, 2000);
+        setInterval(hideUnwantedElements, 3000);
+        
+        // DOM 준비된 후에도 관리자 버튼 체크  
+        setTimeout(createAdminCleanupButton, 5000);
+    }
+
+})();
+</script>
+    </head>
+
+    <body data-sveltekit-preload-data="hover">
+        <div style="display: contents">
+            <script>
+                {
+                    __sveltekit_a48t3x = {
+                        base: ""
+                    };
+
+                    const element = document.currentScript.parentElement;
+
+                    Promise.all([
+                        import("/_app/immutable/entry/start.BD0sJqPm.js"),
+                        import("/_app/immutable/entry/app.DzAV6zKd.js")
+                    ]).then(([kit, app]) => {
+                        kit.start(app, element);
+                    });
+                }
+            </script>
+        </div>
+
+        <div
+            id="splash-screen"
+            style="position: fixed; z-index: 100; top: 0; left: 0; width: 100%; height: 100%"
+        >
+            <style type="text/css" nonce="">
+                html {
+                    overflow-y: scroll !important;
+                }
+            </style>
+
+            <div
+                style="
+                    position: absolute;
+                    top: 33%;
+                    left: 50%;
+
+                    width: 24rem;
+                    transform: translateX(-50%);
+
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                "
+            >
+                <img
+                    id="logo-her"
+                    style="width: auto; height: 13rem"
+                    src="/static/splash.png"
+                    class="animate-pulse-fast"
+                />
+
+                <div style="position: relative; width: 24rem; margin-top: 0.5rem">
+                    <div
+                        id="progress-background"
+                        style="
+                            position: absolute;
+                            width: 100%;
+                            height: 0.75rem;
+
+                            border-radius: 9999px;
+                            background-color: #fafafa9a;
+                        "
+                    ></div>
+
+                    <div
+                        id="progress-bar"
+                        style="
+                            position: absolute;
+                            width: 0%;
+                            height: 0.75rem;
+                            border-radius: 9999px;
+                            background-color: #fff;
+                        "
+                        class="bg-white"
+                    ></div>
+                </div>
+            </div>
+
+            <!-- <span style="position: absolute; bottom: 32px; left: 50%; margin: -36px 0 0 -36px">
+                Footer content
+            </span> -->
+        </div>
+    </body>
 </html>
 
 <style type="text/css" nonce="">
-	html {
-		overflow-y: hidden !important;
-	}
+    html {
+        overflow-y: hidden !important;
+    }
 
-	#splash-screen {
-		background: #fff;
-	}
+    #splash-screen {
+        background: #fff;
+    }
 
-	html.dark #splash-screen {
-		background: #000;
-	}
+    html.dark #splash-screen {
+        background: #000;
+    }
 
-	html.her #splash-screen {
-		background: #983724;
-	}
+    html.her #splash-screen {
+        background: #983724;
+    }
 
-	#logo-her {
-		display: none;
-	}
+    #logo-her {
+        display: none;
+    }
 
-	#progress-background {
-		display: none;
-	}
+    #progress-background {
+        display: none;
+    }
 
-	#progress-bar {
-		display: none;
-	}
+    #progress-bar {
+        display: none;
+    }
 
-	html.her #logo {
-		display: none;
-	}
+    html.her #logo {
+        display: none;
+    }
 
-	html.her #logo-her {
-		display: block;
-		filter: invert(1);
-	}
+    html.her #logo-her {
+        display: block;
+        filter: invert(1);
+    }
 
-	html.her #progress-background {
-		display: block;
-	}
+    html.her #progress-background {
+        display: block;
+    }
 
-	html.her #progress-bar {
-		display: block;
-	}
+    html.her #progress-bar {
+        display: block;
+    }
 
-	@media (max-width: 24rem) {
-		html.her #progress-background {
-			display: none;
-		}
+    @media (max-width: 24rem) {
+        html.her #progress-background {
+            display: none;
+        }
 
-		html.her #progress-bar {
-			display: none;
-		}
-	}
+        html.her #progress-bar {
+            display: none;
+        }
+    }
 
-	@keyframes pulse {
-		50% {
-			opacity: 0.65;
-		}
-	}
+    @keyframes pulse {
+        50% {
+            opacity: 0.65;
+        }
+    }
 
-	.animate-pulse-fast {
-		animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-	}
+    .animate-pulse-fast {
+        animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
 </style>

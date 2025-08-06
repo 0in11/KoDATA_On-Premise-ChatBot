@@ -1002,7 +1002,7 @@ async def process_chat_payload(request, form_data, user, metadata, model):
                     form_data["messages"],
                 )
             else:
-                form_data["messages"] = add_or_update_system_message(
+                form_data["messages"] = prepend_to_first_user_message_content(
                     rag_template(
                         request.app.state.config.RAG_TEMPLATE, context_string, prompt
                     ),
